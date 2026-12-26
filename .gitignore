@@ -1,0 +1,17 @@
+# Arquivos gerados ao executar os exemplos
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Configuração local e mídia de produção
+.env
+.env.*
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.mov
+node_modules/

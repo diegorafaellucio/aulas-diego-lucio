@@ -1,0 +1,15 @@
+# Diego Lucio | Programação, IA e Tecnologia
+
+Materiais para acompanhar as aulas e praticar no seu ritmo. Cada série tem uma pasta, e cada aula reúne seus próprios exercícios, exemplos e soluções.
+
+## Programação do Zero
+
+| Aula | Tema | Para praticar |
+| --- | --- | --- |
+| 01 | [O que é um algoritmo?](programacao-do-zero/001-o-que-e-um-algoritmo/README.md) | [Exercícios e gabarito em PDF](programacao-do-zero/001-o-que-e-um-algoritmo/atividades/exercicios-e-gabarito.pdf) · [Python](programacao-do-zero/001-o-que-e-um-algoritmo/python/) · [Jupyter](programacao-do-zero/001-o-que-e-um-algoritmo/cadernos/) |
+
+### Por onde começar
+
+Pegue papel e lápis. Escreva a resposta que espera obter antes de olhar o resultado de cada programa. Se preferir praticar no navegador, baixe a pasta da aula e abra os arquivos HTML em **atividades**. Eles funcionam mesmo sem internet.
+
+As pastas seguem a ordem das aulas dentro de cada série. Os números no início do nome ajudam a encontrar a próxima aula.
