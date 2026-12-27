@@ -7,6 +7,7 @@ Materiais para acompanhar as aulas e praticar no seu ritmo. Cada série tem uma 
 | Aula | Tema | Para praticar |
 | --- | --- | --- |
 | 01 | [O que é um algoritmo?](programacao-do-zero/001-o-que-e-um-algoritmo/README.md) | [Exercícios e gabarito em PDF](programacao-do-zero/001-o-que-e-um-algoritmo/atividades/exercicios-e-gabarito.pdf) · [Python](programacao-do-zero/001-o-que-e-um-algoritmo/python/) · [Jupyter](programacao-do-zero/001-o-que-e-um-algoritmo/cadernos/) |
+| 02 | [Teste de mesa](programacao-do-zero/002-teste-de-mesa/README.md) | [Atividade interativa](programacao-do-zero/002-teste-de-mesa/atividades/01-teste-de-mesa.html) · [Exercícios e gabarito em PDF](programacao-do-zero/002-teste-de-mesa/atividades/exercicios-e-gabarito.pdf) · [Python](programacao-do-zero/002-teste-de-mesa/python/) · [Jupyter](programacao-do-zero/002-teste-de-mesa/cadernos/) |
 
 ### Por onde começar
 
