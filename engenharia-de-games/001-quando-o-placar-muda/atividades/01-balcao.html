@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quando contar o crachá? · EG01 · Diego Lucio</title>
+<style>
+:root{color-scheme:light;--ink:#0b2040;--muted:#425876;--blue:#124fc5;--border:#d4deed;--mint:#7af3d4;--paper:#fff;--light:#eff5ff}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f5fc;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5}
+header{color:#fff;background:#071d40;border-bottom:4px solid #2e6aff}
+.wrap,main{width:min(890px,92vw);margin:auto}
+.wrap{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:22px 0}
+.brand{font-size:1.14rem;font-weight:750;letter-spacing:-.035em}
+.brand b{color:var(--mint);padding-right:.35em}
+.series{font-size:.81rem;font-weight:650;color:#c5d9ff;letter-spacing:.08em;text-transform:uppercase;text-align:right}
+main{padding:32px 0 28px}
+section{background:var(--paper);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #08295909}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:0 0 15px}
+nav span{margin-right:auto;color:var(--muted);font-size:.9rem}
+button,input{font:inherit}
+button{border:1px solid var(--border);background:var(--paper);color:var(--blue);font-weight:650;min-height:46px;padding:10px 18px;border-radius:10px;cursor:pointer}
+button:hover{background:var(--light)}
+button:focus-visible,input:focus-visible{outline:3px solid #08806d;outline-offset:3px}
+nav button{min-width:48px;padding:8px;font-variant-numeric:tabular-nums}
+nav button[aria-current="step"]{background:var(--ink);color:white;border-color:var(--ink)}
+nav button.done:not([aria-current]){color:#075547;background:#d9faf1;border-color:#82d9c7}
+#intro{display:flex;align-items:center;gap:25px;background:#112e60;color:white;padding:30px 36px}
+#intro>div{flex:1}
+#kind{display:block;color:var(--mint);font-weight:700;font-size:.83rem;letter-spacing:.07em;text-transform:uppercase}
+h1{font-size:clamp(1.65rem,4vw,2.24rem);letter-spacing:-.03em;line-height:1.15;margin:.45em 0 .3em}
+h2{font-size:1.18rem;line-height:1.3;margin:0 0 .5rem}
+p{margin:.2em 0 0}
+#story{max-width:54ch;font-size:1.04rem;color:#e2edff}
+svg{width:126px;height:auto;flex:none}
+form{padding:26px 36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.grid>div,.grid>label{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:15px 10px 18px;background:#f2f6fd;border-radius:12px;text-align:center;font-size:.93rem;font-weight:600}
+.grid>label{cursor:pointer}
+input,output{display:block;width:100%;max-width:102px;text-align:center;font:700 1.8rem/1.2 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;border:2px solid transparent;border-radius:8px;padding:9px 0}
+input{background:white;border-color:#93abd1;color:var(--ink)}
+input[aria-invalid="true"]{border-color:#ad430e}
+input::placeholder{color:#6683af}
+output{color:var(--blue)}
+form p,footer{color:var(--muted)}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.primary{background:var(--blue);color:white;border-color:transparent}
+.primary:hover{background:#0c3e9f}
+#result{padding:0 36px 28px}
+#message{border-left:4px solid #008667;background:#e4fbf5;padding:14px 16px;border-radius:0 10px 10px 0;color:#075043;line-height:1.55}
+#message.miss{background:#fff3e5;color:#7e380c;border-color:#c44e15}
+#compare{margin-top:22px}
+table{border-collapse:collapse;width:100%;margin:.6rem 0 .9rem;table-layout:fixed;text-align:center}
+th,td{padding:10px 5px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-size:.91rem;font-weight:650;line-height:1.3}
+th:first-child{text-align:left;width:34%}
+td{font:700 1.15rem ui-monospace,Consolas,monospace}
+.different{background:#fff0df;color:#8d3904}
+#next{margin-top:16px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.88rem;margin:16px 0}
+@media(max-width:610px){.wrap{padding:15px 0}.series{font-size:.65rem}.brand{font-size:1rem;white-space:nowrap}.brand b{display:none}main{padding-top:20px}#intro,form{padding:21px 18px}#intro{gap:0}svg{display:none}#result{padding:0 18px 22px}.grid{gap:6px}.grid>div,.grid>label{font-size:.78rem;padding:11px 6px;gap:6px}input,output{font-size:1.47rem}th{font-size:.79rem}.controls button{flex:1;padding:11px;white-space:nowrap}nav{gap:5px}nav button{min-width:42px}nav span{font-size:.79rem}}
+@media(max-width:370px){.controls{flex-direction:column;align-items:stretch}th{font-size:.7rem}nav span{width:100%}nav button{flex:1}.grid>div,.grid>label{font-size:.72rem}.series{max-width:100px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><b aria-hidden="true">&gt;_</b>Diego Lucio</div><div class="series">Engenharia de Games &nbsp;·&nbsp; EG01</div></div></header>
+<main>
+<nav aria-label="Situações do balcão"><span id="progress" role="status"></span>
+<button type="button" aria-label="Situação 1">01</button>
+<button type="button" aria-label="Situação 2">02</button>
+<button type="button" aria-label="Situação 3">03</button>
+<button type="button" aria-label="Situação 4">04</button></nav>
+<section>
+<div id="intro">
+<div><span id="kind"></span><h1 id="title" tabindex="-1">Quando contar o crachá?</h1><p id="story"></p></div>
+<svg viewBox="0 0 146 140" aria-hidden="true">
+<path d="M29 0L67 48M116 0L78 48" stroke="#79f0d2" stroke-width="11" stroke-linejoin="round" fill="none"/>
+<g transform="rotate(-6 73 86)">
+<rect x="12" y="40" rx="12" width="122" height="90" fill="#fff"/>
+<path d="M12 53Q12 40 25 40H121Q134 40 134 53V66H12Z" fill="#4483ff"/>
+<rect x="60" y="50" width="26" height="6" rx="3" fill="#112e60"/>
+<circle cx="41" cy="88" r="11" fill="#112e60"/>
+<path d="M22 117Q23 100 41 100Q59 100 60 117" fill="#112e60"/>
+<path d="M74 85H119M74 99H110M74 113H97" stroke="#4483ff" stroke-width="6" stroke-linecap="round"/>
+</g></svg>
+</div>
+<noscript>Ative o JavaScript para conferir os palpites neste arquivo ou use as questões do README.</noscript>
+<form id="prediction">
+<h2>Quantos crachás já foram entregues?</h2>
+<p>Preencha o total em cada momento. Conte apenas os crachás que o visitante já levou.</p>
+<div class="grid">
+<div><span>Início</span><output id="initial"></output></div>
+<label>Após o pedido<input required inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]+" placeholder="?" id="middle"></label>
+<label><span id="end-label"></span><input required inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]+" placeholder="?" id="end"></label>
+</div>
+<div class="controls"><button class="primary" type="submit">Conferir palpite</button><button id="retry" type="button">Tentar de novo</button></div>
+</form>
+<div id="result" hidden>
+<div id="message" role="status" tabindex="-1"></div>
+<div id="compare" hidden>
+<h2>Qual é o primeiro valor que denuncia o erro?</h2>
+<table aria-label="Históricos de entregas">
+<thead><tr><th scope="col">Regra</th><th scope="col">Início</th><th scope="col">Pedido</th><th scope="col" id="last-action"></th></tr></thead>
+<tbody id="lines"></tbody>
+</table>
+<p id="explanation"></p><button id="next" type="button" class="primary"></button>
+</div>
+</div>
+</section>
+<footer><span>O balcão da feira · 4 situações</span><span>Seus acertos ficam aqui até você fechar ou recarregar a página.</span></footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const cases=[
+ {initial:8,take:true,title:'Quando contar o crachá?',story:'Oito pessoas já levaram seus crachás. Uma visitante pede o dela, espera a impressão e retira o crachá.'},
+ {initial:8,take:false,title:'E se ela desistir?',story:'Volte ao início, com oito crachás entregues. Desta vez, a visitante faz o mesmo pedido, mas cancela antes de retirar.'},
+ {initial:12,take:false,title:'Mudou o saldo inicial',story:'Agora o balcão começa com doze entregas. Alguém pede um crachá e desiste. O crachá impresso fica na mesa.'},
+ {initial:0,take:true,title:'O primeiro visitante',story:'O balcão acabou de abrir. Ninguém recebeu um crachá ainda. O primeiro visitante faz o pedido e depois retira o dele.'}
+];
+const fields=[byId('middle'),byId('end')],buttons=[...document.querySelectorAll('nav button')],done=new Set();
+let current=0;
+function progress(){
+  byId('progress').textContent=done.size+' de 4 resolvidas';
+  buttons.forEach((b,i)=>{
+    if(i===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    b.classList.toggle('done',done.has(i));
+    b.setAttribute('aria-label','Situação '+(i+1)+(done.has(i)?', resolvida':''));
+  });
+}
+function forget(){
+  byId('result').hidden=true;
+  fields.forEach(f=>f.removeAttribute('aria-invalid'));
+}
+function reset(){
+  fields.forEach(f=>f.value='');forget();
+}
+function show(index,focus=true){
+  current=index;const c=cases[index];
+  reset();progress();
+  byId('initial').value=c.initial;
+  byId('kind').textContent='Situação '+(index+1)+' de 4';
+  byId('title').textContent=c.title;
+  byId('story').textContent=c.story;
+  byId('end-label').textContent=c.take?'Após retirar':'Após cancelar';
+  byId('last-action').textContent=c.take?'Retirada':'Desistência';
+  if(focus)byId('title').focus();
+}
+function submit(event){
+  event.preventDefault();
+  const c=cases[current],n=c.initial,correct=[n,n,n+Number(c.take)],early=[n,n+1,n+1];
+  const miss=fields.map((f,i)=>Number(f.value)!==correct[i+1]);
+  const ok=!miss.some(Boolean);
+  const msg=byId('message');
+  fields.forEach((f,i)=>f.setAttribute('aria-invalid',String(miss[i])));
+  byId('result').hidden=false;byId('compare').hidden=!ok;
+  msg.classList.toggle('miss',!ok);
+  if(ok){
+    done.add(current);progress();
+    msg.textContent='Acertou! '+(c.take?'O pedido ficou pendente. Só a retirada acrescentou uma entrega.':'O pedido ficou pendente e foi cancelado. Ninguém levou o crachá.');
+    const body=byId('lines');body.replaceChildren();
+    [correct,early].forEach((row,k)=>{
+      const tr=document.createElement('tr'),name=document.createElement('th');
+      name.scope='row';name.textContent=k?'Somar ao pedir':'Somar ao retirar';tr.append(name);
+      row.forEach((v,i)=>{const cell=document.createElement('td');cell.textContent=v;if(k&&v!==correct[i])cell.className='different';tr.append(cell)});
+      body.append(tr);
+    });
+    byId('explanation').textContent='Logo após o pedido, uma versão mostra '+n+' e a outra mostra '+(n+1)+'. '+(c.take?'O total final coincide. Se você olhasse só esse total, o erro passaria despercebido.':'A desistência deixa o erro visível até no total final. Quem somou ao pedir contou uma entrega que nunca aconteceu.');
+    byId('next').textContent=done.size===cases.length?'Recomeçar a atividade':'Próxima situação';
+  }else{
+    msg.textContent=miss[0]?'Confira o valor depois do pedido. Naquele instante o visitante já saiu com o crachá?':c.take?'O pedido está certo. Na última etapa, quantos crachás a mais saíram do balcão?':'O pedido está certo. Na última etapa, quem desistiu chegou a levar o crachá?';
+  }
+  msg.focus();
+}
+byId('prediction').addEventListener('submit',submit);
+byId('retry').onclick=()=>{reset();fields[0].focus()};
+byId('next').onclick=()=>{
+  if(done.size===cases.length){done.clear();show(0);return}
+  let i=current;do{i=(i+1)%cases.length}while(done.has(i));show(i);
+};
+fields.forEach(f=>f.oninput=forget);
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+show(0,false);
+</script>
+</body>
+</html>

@@ -10,7 +10,15 @@ Materiais para acompanhar as aulas e praticar no seu ritmo. Cada série tem uma 
 | 02 | [Teste de mesa](programacao-do-zero/002-teste-de-mesa/README.md) | [Atividade interativa](programacao-do-zero/002-teste-de-mesa/atividades/01-teste-de-mesa.html) · [Exercícios e gabarito em PDF](programacao-do-zero/002-teste-de-mesa/atividades/exercicios-e-gabarito.pdf) · [Python](programacao-do-zero/002-teste-de-mesa/python/) · [Jupyter](programacao-do-zero/002-teste-de-mesa/cadernos/) |
 | 03 | [Seu primeiro programa em Python com print](programacao-do-zero/003-primeiro-print/README.md) | [Atividade interativa](programacao-do-zero/003-primeiro-print/atividades/01-primeiro-print.html) · [Exercícios e gabarito em PDF](programacao-do-zero/003-primeiro-print/atividades/exercicios-e-gabarito.pdf) · [Python](programacao-do-zero/003-primeiro-print/python/) · [Jupyter](programacao-do-zero/003-primeiro-print/cadernos/) |
 
-### Por onde começar
+## Engenharia de Games
+
+[Projeto Digimon World para PC](https://github.com/diegorafaellucio/digimon-cel) · Projeto independente de fãs.
+
+| Episódio | Tema | Para praticar |
+| --- | --- | --- |
+| 01 | [Quando o placar deve mudar?](engenharia-de-games/001-quando-o-placar-muda/README.md) | [Atividade interativa](engenharia-de-games/001-quando-o-placar-muda/atividades/01-balcao.html) · [Python](engenharia-de-games/001-quando-o-placar-muda/python/EG01.py) |
+
+## Por onde começar
 
 Pegue papel e lápis. Escreva a resposta que espera obter antes de olhar o resultado de cada programa. Se preferir praticar no navegador, baixe a pasta da aula e abra os arquivos HTML em **atividades**. Eles funcionam mesmo sem internet.
 
