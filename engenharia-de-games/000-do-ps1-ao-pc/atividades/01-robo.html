@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O robô de papel • Engenharia de Games 00 • Diego Lucio</title>
+<style>
+:root{color-scheme:dark;--base:#091321;--panel:#101e30;--line:#32475e;--dim:#bed0e2;--text:#f6f9ff;--blue:#6abfff;--mint:#63efcf;--gold:#ffd36f;--warn:#ff8a8d}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{min-height:100vh;font:normal 20px/1.25 "Segoe UI",system-ui,sans-serif;background:radial-gradient(ellipse at 85% 0,#152742 0,transparent 48%) no-repeat,var(--base);color:var(--text)}
+button,input{font:inherit;cursor:pointer}
+button{border:1px solid var(--line);border-radius:10px;background:#182b43;color:var(--text);font-weight:650;padding:8px 16px;min-height:48px}
+button:hover:not(:disabled){border-color:var(--blue)}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mode button[aria-pressed=true],#play{background:#a1d7ff;color:#081b31;border-color:transparent}
+main{max-width:1350px;padding:18px 32px 20px;margin:auto}
+header,.panels,.stage,.top,.legend,.actions,.control,.steps,.mode{display:flex;align-items:center}
+header{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+small{color:var(--blue);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:15px}
+h1{font-size:40px;line-height:1.18;letter-spacing:-.03em}
+.mode{border:1px solid var(--line);background:var(--base);border-radius:14px;padding:5px;gap:4px}
+.mode button{background:transparent;color:var(--dim);border-color:transparent}
+.panels{gap:18px}
+.stage,.control{border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#13263e,var(--panel))}
+.stage{flex-direction:column;padding:12px 16px 15px;flex:1;min-width:0;--ink:var(--mint)}
+.stage+article{--ink:var(--gold)}
+.top{width:100%;justify-content:space-between;padding:0 12px 8px}
+h2{display:flex;align-items:center;font-size:27px;font-weight:650;gap:12px;letter-spacing:-.01em}
+h2::before{content:"";display:inline-block;width:17px;height:17px;background:var(--ink);border-radius:50%}
+.stage+article h2::before{border-radius:3px}
+.coord{font:bold 36px/1.2 Consolas,monospace;color:var(--ink);background:var(--base);border-radius:9px;padding:2px 15px}
+.board{display:block;width:100%;height:322px}
+.board text{fill:#dbe8f6;font:bold 23px Consolas,monospace;text-anchor:middle;dominant-baseline:central}
+.board .mark{fill:#0c1829;font:bold 20px Consolas,monospace}
+.control{margin-top:15px;gap:26px;padding:14px 25px 16px}
+.score{min-width:202px;text-align:center;border-right:1px solid var(--line);padding-right:25px}
+.score strong{display:block;font:bold 54px/1.15 Consolas,monospace;letter-spacing:-.05em;color:var(--mint)}
+.score strong.changed{color:var(--warn)}
+.score span{color:var(--dim);font-size:21px}
+.timeline{flex:1;min-width:0}
+.legend,.actions{justify-content:space-between;gap:10px}
+.legend label{font-weight:bold;font-size:25px;font-variant-numeric:tabular-nums}
+#state{font-weight:650;color:var(--dim);text-align:right;font-size:22px}
+#state.changed{color:var(--warn)}
+input{display:block;margin:4px 0 9px;accent-color:#85c9ff;width:100%;height:23px}
+.steps{gap:8px}
+.steps button{font-size:19px;min-height:44px;padding:7px 15px}
+#play{min-width:140px}
+.jump span{color:var(--dim);font-size:18px;margin-right:4px}
+.jump button{min-width:56px}
+.jump button[aria-current=step]{color:var(--blue);border-color:var(--blue);background:var(--base)}
+@media(max-width:1110px){
+main{padding:16px} .board{height:auto} .control{gap:15px;padding:14px} .score{min-width:153px;padding-right:14px}
+.score strong{font-size:43px} .score span,#state{font-size:18px} .jump span{display:none}
+.steps button{font-size:17px;padding:7px 10px;min-width:46px} #play{min-width:110px}
+}
+@media(max-width:910px){
+body{font-size:17px} h1{font-size:32px} h2{font-size:21px} .coord{font-size:27px}
+header{justify-content:center;text-align:center} .control{flex-direction:column;align-items:stretch}
+.score{border:0;display:flex;align-items:center;justify-content:center;gap:14px} .score span{font-size:21px}
+}
+@media(max-width:690px){
+main{padding:12px 9px} small{font-size:12px}
+.mode{width:100%} .mode button{flex:1;font-size:15px;padding:6px 4px}
+.stage{padding:7px 2px} .panels{gap:6px} .top{flex-direction:column;gap:4px}
+h2{font-size:16px;gap:5px} h2::before{width:10px;height:10px}
+.legend,.actions{flex-direction:column;gap:8px} #state{text-align:center;font-size:17px} .legend label{font-size:21px}
+.control{padding:10px 6px;gap:6px;margin-top:10px}
+.steps{gap:5px} .steps button{font-size:15px;padding:6px 8px} #play{min-width:93px}
+input{margin:9px auto 12px;width:94%}
+}
+@media(max-width:540px){.panels{display:grid;grid-template-columns:100%}.top{flex-direction:row}.board{max-height:247px}.board text{font-size:26px} .board .mark{font-size:23px}}
+@media(max-width:370px){.steps button{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><small>Engenharia de Games &nbsp; / &nbsp; 00</small>
+    <h1>O robô de papel</h1></div>
+    <div class="mode" role="group" aria-label="Escolha o trajeto da nova rota">
+      <button id="equal" aria-pressed="true">Mesmo caminho</button>
+      <button id="swap" aria-pressed="false">Inverter a curva</button>
+    </div>
+  </header>
+  <section class="panels" aria-label="Posições dos robôs">
+    <article class="stage">
+      <div class="top"><h2>Referência</h2><strong class="coord" id="original"></strong></div>
+      <svg class="board" viewBox="0 0 546 320" id="ref" role="img"></svg>
+    </article>
+    <article class="stage">
+      <div class="top"><h2>Nova rota</h2><strong class="coord" id="alternative"></strong></div>
+      <svg class="board" viewBox="0 0 546 320" id="test" role="img"></svg>
+    </article>
+  </section>
+  <section class="control" aria-label="Comparação ponto a ponto">
+    <div class="score"><strong id="matches"></strong><span>posições iguais</span></div>
+    <div class="timeline">
+      <div class="legend">
+        <label for="range">Ponto <span id="point"></span> de 30</label>
+        <p role="status" id="state"></p>
+      </div>
+      <input id="range" type="range" min="1" max="30" step="1" value="30">
+      <div class="actions">
+        <div class="steps">
+          <button id="back" aria-label="Ponto anterior">‹ Anterior</button>
+          <button id="play">Reproduzir</button>
+          <button id="next" aria-label="Próximo ponto">Próximo ›</button>
+        </div>
+        <div class="steps jump" role="group" aria-label="Ir para um ponto">
+          <span>Ir ao ponto</span>
+          <button data-point="16">16</button>
+          <button data-point="17">17</button>
+          <button data-point="18">18</button>
+          <button data-point="30">30</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const referencia = ("A1 B1 C1 D1 E1 F1 G1 G2 F2 E2 D2 C2 B2 A2 A3 B3 " +
+                    "C3 C4 D4 D3 E3 F3 G3 G4 G5 F5 E5 D5 C5 B5").split(" ");
+const $ = id => document.getElementById(id);
+let ponto = referencia.length;
+let inverter = false;
+let timer;
+
+function centro(casa) {
+  const coluna = casa.charCodeAt(0) - 65;
+  const linha = Number(casa[1]) - 1;
+  return [72 + coluna * 72, 60 + linha * 56];
+}
+
+// O marcador tem uma dobra no canto direito, como um robô recortado em papel.
+function robo(x, y) {
+  return `<g transform="translate(${x} ${y})" class="robot">
+    <circle r="27" fill="#091524" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M0 -11 V-19" stroke="#fff" stroke-width="3"/>
+    <circle cy="-19" r="3.5" fill="var(--ink)"/>
+    <path d="M-14 14 L-17 20 H-6 L-4 14 M14 14 L17 20 H6 L4 14" fill="var(--ink)"/>
+    <path d="M-19 -12 H10 L19 -3 V14 H-19 Z" fill="#fff"/>
+    <path d="M10 -12 V-3 H19 M-19 7 H19 L11 14 H-19" fill="var(--ink)"/>
+    <path d="M-11 -5 V2 M5 -5 V2" stroke="#091524" stroke-width="4" stroke-linecap="round"/>
+  </g>`;
+}
+
+function desenhar(id, rota, indiceDiferente) {
+  const svg = $(id);
+  const visitadas = rota.slice(0, ponto);
+  const atual = visitadas[ponto - 1];
+  const [x,y] = centro(atual);
+  let fundo = "";
+  for (const letra of "ABCDEFG") {
+    const [cx] = centro(letra + "1");
+    fundo += `<text x="${cx}" y="14">${letra}</text>`;
+    for (let i=1; i<=5; i++) {
+      const [,cy] = centro(letra + i);
+      if (letra === "A") fundo += `<text x="15" y="${cy}">${i}</text>`;
+      const atualAqui = atual === letra + i;
+      fundo += `<rect x="${cx-34}" y="${cy-26}" width="68" height="52" rx="7"
+        fill="${atualAqui ? 'var(--ink)' : '#1a3049'}" fill-opacity="${atualAqui ? .22 : 1}"/>`;
+    }
+  }
+  const pares = visitadas.map(centro);
+  let linha = `<polyline points="${pares.join(" ")}" fill="none" stroke="var(--ink)" stroke-width="7"
+                   stroke-linejoin="round" stroke-linecap="round"/>`;
+  for (const [cx,cy] of pares.slice(0,-1)) {
+    linha += `<circle cx="${cx}" cy="${cy}" r="6.75" fill="var(--ink)"/>`;
+  }
+  if (indiceDiferente >= 0) {
+    const [cx,cy] = pares[indiceDiferente];
+    linha += `<rect x="${cx-33}" y="${cy-25}" width="66" height="50" rx="7" stroke="var(--warn)"
+                 stroke-width="4" fill="var(--warn)" fill-opacity=".15"/>`;
+    if (ponto > indiceDiferente + 1) {
+      linha += `<circle cx="${cx}" cy="${cy}" r="17" fill="var(--warn)"/>
+                <text x="${cx}" y="${cy}" class="mark">${indiceDiferente+1}</text>`;
+    }
+  }
+  svg.innerHTML = fundo + linha + robo(x,y);
+  svg.setAttribute("aria-label", "Ponto " + ponto + " na casa " + atual);
+}
+
+function atualizar() {
+  const nova = referencia.slice();
+  if (inverter) nova[16] = "B4";
+  let iguais = 0;
+  let diferente = -1;
+  for (let i=0; i<ponto; i++) {
+    if (referencia[i] === nova[i]) iguais++;
+    else if (diferente === -1) diferente = i;
+  }
+  desenhar("ref", referencia, diferente);
+  desenhar("test", nova, diferente);
+  const casa = referencia[ponto-1];
+  const outra = nova[ponto-1];
+  $("original").textContent = casa;
+  $("alternative").textContent = outra;
+  $("matches").textContent = iguais + "/" + ponto;
+  $("matches").classList.toggle("changed", diferente >= 0);
+  $("point").textContent = ponto;
+  $("range").value = ponto;
+  $("back").disabled = ponto === 1;
+  $("next").disabled = ponto === referencia.length;
+  $("play").textContent = timer ? "Pausar" : (ponto === referencia.length ? "Reiniciar" : "Reproduzir");
+  $("equal").setAttribute("aria-pressed", String(!inverter));
+  $("swap").setAttribute("aria-pressed", String(inverter));
+  for (const btn of document.querySelectorAll("[data-point]")) {
+    btn.setAttribute("aria-current", +btn.dataset.point === ponto ? "step" : "false");
+  }
+  let mensagem = "Os dois robôs estão em " + casa + ".";
+  if (ponto === referencia.length) mensagem = "Mesmo destino em " + casa + ".";
+  if (inverter && ponto === 16) mensagem = "Em que casa cada robô vai parar agora?";
+  if (diferente >= 0) {
+    if (casa !== outra) mensagem = "Caminhos diferentes em " + casa + " e " + outra + ".";
+    else mensagem += " Diferença no ponto " + (diferente + 1) + ".";
+  }
+  $("state").classList.toggle("changed", diferente >= 0);
+  $("state").textContent = mensagem;
+}
+
+function parar() {
+  clearInterval(timer);
+  timer = undefined;
+}
+function ir(destino) {
+  parar();
+  ponto = destino;
+  atualizar();
+}
+$("range").oninput = e => ir(Number(e.target.value));
+$("back").onclick = () => ir(ponto - 1);
+$("next").onclick = () => ir(ponto + 1);
+$("equal").onclick = () => { inverter = false; ir(30); };
+$("swap").onclick = () => { inverter = true; ir(16); };
+for (const btn of document.querySelectorAll("[data-point]")) {
+  btn.onclick = () => ir(Number(btn.dataset.point));
+}
+$("play").onclick = () => {
+  if (timer) parar();
+  else {
+    if (ponto === referencia.length) ponto = 1;
+    timer = setInterval(() => {
+      ponto++;
+      if (ponto === referencia.length) parar();
+      atualizar();
+    }, 750);
+  }
+  atualizar();
+};
+atualizar();
+</script>
+</body>
+</html>

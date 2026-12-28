@@ -16,6 +16,7 @@ Materiais para acompanhar as aulas e praticar no seu ritmo. Cada série tem uma 
 
 | Episódio | Tema | Para praticar |
 | --- | --- | --- |
+| 00 | [Do PS1 ao PC](engenharia-de-games/000-do-ps1-ao-pc/README.md) | [Atividade interativa](engenharia-de-games/000-do-ps1-ao-pc/atividades/01-robo.html) · [Python](engenharia-de-games/000-do-ps1-ao-pc/python/EG00.py) · [Jupyter](engenharia-de-games/000-do-ps1-ao-pc/python/Robo.ipynb) |
 | 01 | [Quando o placar deve mudar?](engenharia-de-games/001-quando-o-placar-muda/README.md) | [Atividade interativa](engenharia-de-games/001-quando-o-placar-muda/atividades/01-balcao.html) · [Python](engenharia-de-games/001-quando-o-placar-muda/python/EG01.py) |
 
 ## Por onde começar
