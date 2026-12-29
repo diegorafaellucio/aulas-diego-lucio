@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>Laboratório de etiquetas · EG02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fd;color:#102348;font-family:"Segoe UI",Arial,sans-serif;line-height:1.55}main{width:min(1040px,92%);margin:0 auto;padding:32px 0}header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#294aa3}header b{letter-spacing:.08em}h1,h2,p{margin:.3em 0 .55em}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.048em;line-height:1.1;margin:28px 0 12px}h2{font-size:23px;letter-spacing:-.03em;line-height:1.25}p{max-width:69ch}.pergunta{font-size:18px;max-width:79ch}nav{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 20px}button,input{font:inherit;font-weight:600;color:#16356e;background:white;border:1px solid #aec0e2;border-radius:9px;padding:10px 15px}button{cursor:pointer}button:hover{border-color:#204fae;background:#edf1ff}button[aria-pressed=true],button[type=submit]{background:#244ecc;color:white;border-color:#244ecc}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f39c15;outline-offset:3px}.desk{display:grid;gap:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}section,form{background:white;border-radius:18px;border:1px solid #d6e0f0;padding:23px}.lab{background:#0c1d40;color:white;border-color:#102958}.lab h2{color:#86f4d9}.setup{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{display:block}input{display:block;width:100px;margin:6px 0 14px;padding:8px 11px}.setup input{width:100%;background:#162e5a;color:white;border-color:#7387b3}.setup label{flex:1;min-width:82px;font-size:15px;color:#cad8f5}.packs{display:flex;gap:11px;align-items:start;flex-wrap:wrap;margin-top:15px}.pack{background:#224578;border:1px solid #7394d6;padding:9px 10px 12px;border-radius:9px;min-width:80px;font-size:13px;text-align:center;min-height:62px}.pack:last-child{background:transparent;border-style:dashed}.pack i{display:block;width:49px;height:16px;margin:6px auto 0;background:#99cbff;clip-path:polygon(0 0,80% 0,100% 50%,80% 100%,0 100%)}.pack i:nth-child(n+4){background:#ffcf61}.pack i:before{content:"";display:block;position:relative;left:33px;top:6px;border-radius:6px;width:5px;height:5px;background:#1c315d}.pack:last-child i{background:white}strong{color:#1346b0}.lab small{display:block;padding-top:20px;color:#d0daf5}.res{font-weight:600;margin-top:20px;padding:15px 18px;background:#edf3ff;border-radius:10px}.ok{background:#dcf6eb;color:#0a573e}.obs{background:#fff2d6;color:#683803}.resultado{display:flex;justify-content:space-between;gap:4px;margin-top:12px}.resultado span{font-size:14px}.resultado b{font-size:30px;display:block;font-variant-numeric:tabular-nums}details{background:white;border:1px solid #d6e0f0;border-radius:12px;padding:16px 21px;margin:16px 0}summary{font-weight:600;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3fc;font-size:15px;padding:14px;border-radius:8px}a{color:#1549ba}footer{font-size:14px;margin-top:26px}.off{display:none}@media(max-width:730px){main{padding:20px 0}.desk{grid-template-columns:1fr}section,form{padding:18px}header{align-items:start;font-size:12px}header b{max-width:150px}h1{margin-top:20px}nav button{font-size:14px;padding:9px}.pergunta{font-size:16px}.setup label{font-size:13px;min-width:67px}}
+</style></head>
+<body><main><header><b>ENGENHARIA DE GAMES</b><span>Diego Lucio · EG02</span></header>
+<h1>O que mudou no balcão?</h1>
+<p class="pergunta">Você está revisando duas mudanças. Primeiro, o cálculo ganhou uma linha para o subtotal. Depois, o tamanho de cada lote mudou. Em que momento o total pode mudar?</p>
+<nav aria-label="Casos de teste" id="casos"></nav>
+<div class="desk"><section class="lab"><h2 id="titulo"></h2>
+<p id="enunciado"></p>
+<div class="setup"><label>Lotes<input id="l" type="number" value="2" step="1" min="0" max="4"></label><label>Avulsas<input id="a" type="number" value="4" step="1" min="0" max="9"></label><label>Novo tamanho<input id="n" type="number" value="4" step="1" min="1" max="6"></label></div>
+<div class="packs" id="bancada"></div>
+<small>A bancada ilustra o novo tamanho. Cada lote antigo trazia 3 etiquetas. As etiquetas amarelas mostram os acréscimos. As brancas são avulsas.</small>
+</section>
+<form id="pratica"><h2>Sua previsão</h2><label>Com lotes de 3, qual é o total?<input required type="number" min="0" step="1" id="antigo" inputmode="numeric"></label>
+<label>Qual é o total pela regra nova?<input required type="number" min="0" step="1" id="novo" inputmode="numeric"></label>
+<button type="submit">Conferir previsão</button>
+<div class="res" id="resposta" aria-live="polite">Faça as contas no papel antes de conferir.</div>
+<div id="resultado" class="resultado"></div></form></div>
+<details><summary>Veja o cálculo em Python</summary><pre>def original(lotes, avulsas):
+    return lotes * 3 + avulsas
+
+def organizada(lotes, avulsas):
+    etiquetas_por_lote = 3
+    subtotal = lotes * etiquetas_por_lote
+    return subtotal + avulsas
+
+def regra_nova(lotes, avulsas, tamanho=4):
+    return lotes * tamanho + avulsas</pre>
+<p>Substitua o subtotal na segunda expressão. Ela volta a ser <code>lotes * 3 + avulsas</code>. A regra nova depende do tamanho escolhido. Para ver a diferença entre as regras, escolha pelo menos um lote e um tamanho diferente de três.</p></details>
+<details><summary>Desafio de revisão do jogo</summary><p>O jogo passa a rodar em outra plataforma, a função do placar é reorganizada e a cidade recebe os pontos antes da conversa. Em que momento o jogador percebe uma regra diferente?</p>
+<p><strong>Conferência.</strong> Na conversa, pois o placar já mudou. A adaptação de plataforma é um port. A nova organização do cálculo é uma refatoração se mantiver o comportamento combinado. A antecipação dos pontos é uma mudança de regra.</p></details>
+<footer>Teste outros valores. O laboratório aceita até 4 lotes, 9 avulsas e 6 etiquetas por lote para manter a imagem legível. Os exercícios em Python aceitam quantidades maiores. <a href="https://github.com/diegorafaellucio/digimon-cel">Projeto público</a>.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),dados=[
+["Dois lotes",2,4,4,"Conte os dois pacotes e some as etiquetas soltas."],
+["Só avulsas",0,4,4,"Se o tamanho mudou, como as contas podem empatar?"],
+["Um lote",1,0,4,"Retire todas as etiquetas soltas. O que resta?"],
+["Desafio",2,4,5,"A feira agora recebe pacotes de cinco. Qual teste muda?"]];
+const base=['l','a','n'].map(el);
+function ler(){return base.map(i=>i.valueAsNumber)}
+function valido(){return base.every(i=>i.value!==''&&i.checkValidity())}
+function draw(){
+ const [l,a,n]=ler();el('bancada').replaceChildren();el('resultado').replaceChildren();el('resposta').className='res';el('resposta').textContent=valido()?'Faça as contas no papel antes de conferir.':'Use inteiros de 0 a 4 lotes, de 0 a 9 avulsas e de 1 a 6 por lote.';
+ if(!valido())return;
+ for(let i=0;i<=l;i++){const p=document.createElement('div');p.className='pack';p.textContent=i===l?'Avulsas':'Lote '+(i+1);const qtd=i===l?a:n;p.setAttribute('aria-label',p.textContent+' com '+qtd+' etiquetas');for(let j=0;j<qtd;j++)p.append(document.createElement('i'));if(qtd===0)p.append(' · 0');el('bancada').append(p)}
+}
+function choose(i){const [nome,l,a,n,txt]=dados[i];el('titulo').textContent=nome;el('enunciado').textContent=txt;base.forEach((b,j)=>b.value=[l,a,n][j]);el('pratica').reset();Array.from(el('casos').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));draw()}
+dados.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.addEventListener('click',()=>choose(i));el('casos').append(b)});
+base.forEach(b=>b.addEventListener('input',()=>{el('titulo').textContent='Seu caso';el('enunciado').textContent='Escolha os valores e compare as regras.';Array.from(el('casos').children).forEach(k=>k.setAttribute('aria-pressed','false'));el('pratica').reset();draw()}));
+el('pratica').addEventListener('submit',event=>{
+event.preventDefault();if(!valido())return draw();const [l,a,n]=ler(), old=l*3+a,fresh=l*n+a;
+const good=el('antigo').valueAsNumber===old&&el('novo').valueAsNumber===fresh, resp=el('resposta');
+resp.className='res '+(good?'ok':'obs');resp.textContent=(good?'Você acertou. ':'Confira a conta. ')+l+' × 3 + '+a+' = '+old+' e '+l+' × '+n+' + '+a+' = '+fresh+'. '+(n===3?'Os dois tamanhos ainda são iguais.':l===0?'Sem pacotes, a mudança de tamanho fica escondida.':'Reorganizar as linhas preservou o total. A troca do tamanho mudou a regra.');
+el('resultado').replaceChildren();for(const [k,val] of [['Original',old],['Organizada',old],['Nova',fresh]]){const t=document.createElement('span');t.textContent=k;const b=document.createElement('b');b.textContent=val;t.append(b);el('resultado').append(t)}
+});choose(0);
+</script></body></html>

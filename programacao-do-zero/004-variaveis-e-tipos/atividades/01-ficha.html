@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>O total mudou? · Variáveis em Python · Diego Lucio</title>
+<style>
+:root{color-scheme:light;--navy:#091332;--blue:#2248cc;--soft:#e9eeff;--green:#006e60;--mint:#dff8ef;--paper:#f2f5fc;--edge:#ced8ec;--ink:#162748;--muted:#495c7c;--gold:#ffdc8e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,.bar{width:min(100% - 36px,1020px);margin:auto}
+header{background:var(--navy);color:white}
+.bar{display:flex;align-items:center;gap:13px;padding:19px 0}
+.bar strong{font-size:17px;line-height:1.25;letter-spacing:-.2px}
+.tag,.kicker,.tech,code,pre,output{font-family:Consolas,"Courier New",monospace}
+.tag{font-weight:bold;color:#75efd2;font-size:14px;letter-spacing:.7px;margin-left:auto}
+.tag:before{content:"PROGRAMAÇÃO DO ZERO   /   ";white-space:pre}
+.brand{height:33px;width:33px;flex:none}
+h1,h2,h3,p,pre{margin:0}
+h1,h2,h3{color:var(--navy);line-height:1.18;letter-spacing:-.04em}
+h1{font-size:clamp(29px,4vw,41px)}
+h2{font-size:clamp(23px,3vw,31px)}
+h3{font-size:20px}
+.kicker{color:var(--blue);font-size:13px;line-height:1.5;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.intro{margin:26px 0 18px}
+.intro p{color:var(--muted);margin-top:7px}
+.progresshead,.pager,.sumline{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.progresshead{margin:0 0 7px;flex-wrap:wrap}
+.progresshead span{font-size:14px;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-bottom:16px}
+button,a{font:inherit}
+button,.jump{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--edge);border-radius:10px;background:white;color:var(--ink);font-weight:600;min-height:46px;padding:9px 15px;line-height:1.3;text-decoration:none}
+button:hover,.jump:hover{border-color:var(--blue);background:var(--soft)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #b76d00;outline-offset:3px}
+button.primary,.jump{color:white;background:var(--blue);border-color:var(--blue)}
+button.primary:hover,.jump:hover{background:#1437b0}
+nav button{font:600 16px/1 Consolas,monospace;min-height:42px;padding:7px 3px}
+nav button.done{background:var(--mint);color:#00584e;border-color:#9bcebf}
+nav button.done:after{content:" ✓";white-space:pre}
+nav button[aria-current=step]{background:var(--navy);color:white;border-color:var(--navy)}
+#board,.labbox{border:1px solid var(--edge);border-radius:18px;background:white;padding:clamp(15px,3vw,28px)}
+.split{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(18px,3vw,34px);align-items:start;margin-top:16px}
+.context,.fine{color:var(--muted)}
+#story{margin:8px 0 0}
+pre{font-size:clamp(14px,1.95vw,18px);line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;tab-size:4}
+.editor{background:var(--navy);border-radius:13px;color:#fff;padding:17px 19px}
+.editor .tech{border-bottom:1px solid #324065;padding-bottom:9px;margin-bottom:12px;color:#87f4d8;font-size:13px;letter-spacing:.8px;display:flex;align-items:center;justify-content:space-between}
+.editor .tech span:nth-child(2){color:#cad6ff}
+.editor .literal{color:var(--gold)}
+.editor .func{color:#8cdeff}
+.editor .bool{color:#95f2d5}
+#question{font-size:19px;font-weight:650;line-height:1.3;color:var(--navy)}
+.answers{display:grid;gap:8px;margin:12px 0}
+.answers button{display:flex;justify-content:flex-start;gap:12px;padding:10px 12px;word-break:break-word;text-align:left}
+.answers button span{font-size:13px;color:var(--muted);background:var(--paper);width:27px;height:27px;flex:none;display:grid;place-items:center;border-radius:7px}
+.answers button code{font-weight:600;font-size:16px}
+.answers button[aria-pressed=true].ok{background:var(--mint);border-color:#3d9e86;color:#045445}
+.answers button[aria-pressed=true].miss{border-color:#cc843c;background:#fff4dd;color:#754317}
+#feedback{color:var(--muted);font-size:15px}
+#feedback.ok,.okay{color:var(--green)}
+#feedback.miss{color:#8d430d}
+#feedback strong{display:block}
+#answer{margin-top:10px;padding:11px 14px;background:var(--mint);color:#08483f;border-radius:10px}
+#answer pre{font-weight:600}
+#answer .tech{font-size:12px;letter-spacing:1px}
+.pager{border-top:1px solid #dee4f1;padding-top:16px;margin-top:21px}
+[hidden]{display:none!important}
+#lab{scroll-margin-top:14px;margin:22px 0 18px}
+summary{background:var(--soft);color:var(--blue);font-weight:650;border-radius:12px;padding:14px 18px;cursor:pointer}
+details[open] summary{border-radius:12px 12px 0 0}
+.labbox{border-radius:0 0 15px 15px}
+.labbox .context{margin-top:8px}
+.labbox .split{align-items:stretch}
+article{min-width:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;margin:0 0 8px}
+.minusplus{display:flex;gap:8px;align-items:center;margin:4px 0 15px}
+.minusplus button{width:48px;padding:6px;font-size:23px}
+#qty{display:block;min-width:46px;text-align:center;font-size:24px;font-weight:700}
+label{display:flex;gap:10px;align-items:center;min-height:42px;cursor:pointer}
+input[type=checkbox]{width:23px;height:23px;accent-color:var(--blue);margin:0}
+.bill{border:1px solid var(--edge);border-radius:10px;padding:12px 14px}
+.sumline{padding:8px 0;border-bottom:1px solid var(--paper)}
+.sumline:last-child{border-bottom:0}
+.sumline strong{font-size:19px}
+output{font-weight:600}
+#saved{font-size:27px;color:var(--blue)}
+#live{font-size:15px;min-height:46px;margin-top:8px}
+#labcode{background:var(--navy);color:#fff;font-size:15px;padding:12px 14px;border-radius:10px;margin-top:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+.end{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:0 0 36px}
+.fine{font-size:14px}
+.end button{flex:none}
+@media(max-width:760px){.split{grid-template-columns:1fr;gap:16px}.intro{margin:21px 0 16px}.tag:before{content:""}nav{gap:4px}.bar{padding:14px 0}.end{flex-direction:column;align-items:flex-start}pre{font-size:16px}nav button.done:after{content:"✓";font-size:11px;margin-left:2px}}
+@media(max-width:420px){main,.bar{width:calc(100% - 24px)}.editor{padding:12px}.editor pre,#answer pre,#labcode{font-size:13.8px}.pager button,.pager .jump{padding:9px 10px}.answers button code{font-size:15px}.answers button{gap:8px}.tag{font-size:12px}nav button{min-height:44px;font-size:15px}.bar{gap:8px}.kicker{font-size:12px}body{font-size:15px}.pager{gap:7px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .14s,border-color .14s}}
+</style>
+</head>
+<body>
+<header><div class="bar"><svg class="brand" viewBox="0 0 40 40" aria-hidden="true"><path fill="#fff" d="M4 4h12a16 16 0 0 1 0 32H4l5-8h7a8 8 0 0 0 0-16H4zM4 16h12l-5 8H4z"/></svg><strong>Diego Lucio</strong><span class="tag">AULA 04</span></div></header>
+<main>
+<div class="intro"><h1>O total mudou?</h1><p>Faça oito previsões sobre variáveis e tipos em Python. No final, experimente a ficha da papelaria.</p></div>
+<noscript>Ative o JavaScript do navegador ou use o PDF de exercícios da aula.</noscript>
+<div class="progresshead"><b class="kicker">Previsões</b><span id="progress" aria-live="polite"></span></div>
+<nav id="steps" aria-label="Escolha uma questão"></nav>
+<section id="board" aria-labelledby="topic">
+  <h2 id="topic" tabindex="-1"></h2>
+  <p class="context" id="story"></p>
+  <div class="split">
+    <article>
+      <div class="editor"><div class="tech"><span>PYTHON 3</span><span id="number"></span></div><pre><code id="sample"></code></pre></div>
+      <div id="answer" hidden><b class="tech">SAÍDA DO PYTHON</b><pre id="result"></pre></div>
+    </article>
+    <article>
+      <p id="question"></p>
+      <div id="answers" class="answers" role="group" aria-labelledby="question"></div>
+      <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+    </article>
+  </div>
+  <div class="pager"><button type="button" id="previous">Voltar</button><button type="button" id="next" class="primary">Próxima</button><button type="button" id="finish" class="primary" hidden>Abrir a ficha</button></div>
+</section>
+<details id="lab">
+  <summary>Ficha da papelaria · testar livremente</summary>
+  <div class="labbox">
+    <h2>Quanto vale a compra?</h2>
+    <p class="context">Cada lápis custa R$ 2,50. Mude a quantidade, compare o valor guardado com a conta de agora e recalcule. O código usa ponto para escrever valores como 2.5.</p>
+    <div class="split">
+      <article>
+        <fieldset>
+          <legend>Quantidade de lápis no pedido</legend>
+          <div class="minusplus"><button aria-label="Retirar um lápis" id="minus">−</button><output id="qty" aria-live="polite">3</output><button aria-label="Adicionar um lápis" id="plus">+</button></div>
+          <p class="fine">Escolha de 0 a 10 unidades.</p>
+          <label><input type="checkbox" id="available" checked> A loja oferece o produto</label>
+          <div class="controls"><button class="primary" id="calculate">Recalcular o total</button><button id="clear">Restaurar ficha</button></div>
+        </fieldset>
+        <pre id="labcode" aria-label="Último comando correspondente em Python"></pre>
+      </article>
+      <article>
+        <div class="bill">
+          <div class="sumline"><code>disponivel</code><output id="flag"></output></div>
+          <div class="sumline"><code>quantidade * preco</code><output id="now"></output></div>
+          <div class="sumline"><strong>Total guardado</strong><output id="saved"></output></div>
+        </div>
+        <p id="live" aria-live="polite"></p>
+        <p class="fine">A loja informa a disponibilidade separadamente. O cliente pode ter um pedido com zero itens mesmo que o produto esteja à venda.</p>
+      </article>
+    </div>
+  </div>
+</details>
+<div class="end"><p class="fine">Atividade offline. As saídas foram conferidas em Python. A ficha simula esses comandos e as respostas ficam nesta página até você fechá-la ou recarregá-la.</p><button type="button" id="reset">Recomeçar</button></div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const items=[
+ {title:"Um nome para cada quantidade",story:"Cada caixa tem quatro lápis. O sinal de igual atribui o valor da direita ao nome que está à esquerda.",code:'caixas = 3\nlapis_por_caixa = 4\nprint(caixas * lapis_por_caixa)\ncaixas = 5\nprint(caixas * lapis_por_caixa)',question:"Quais são as duas saídas, na ordem?",options:["12 e 12","12 e 20","7 e 9"],correct:1,result:"12\n20",hint:"Desenhe três grupos de quatro e depois mais dois grupos. O asterisco multiplica.",why:"O primeiro cálculo usa três caixas. O segundo lê o novo valor de caixas, que agora é cinco. O valor de lapis_por_caixa continua sendo quatro."},
+ {title:"Quatro dados sobre a compra",story:"Na ficha, str é texto, int é inteiro, float é número de ponto flutuante e bool é valor lógico. type consulta o tipo do valor.",code:'nome = "Lápis"\nquantidade = 3\npreco = 2.5\ndisponivel = True\nprint(type(nome))\nprint(type(quantidade))\nprint(type(preco))\nprint(type(disponivel))',question:"Em que ordem aparecem os tipos?",options:["str, float, int, bool","str, int, float, str","str, int, float, bool"],correct:2,result:"<class 'str'>\n<class 'int'>\n<class 'float'>\n<class 'bool'>",hint:"Veja as aspas do nome, o valor inteiro, o ponto no preço e True sem aspas.",why:"Lápis é um texto. O 3 é inteiro e 2.5 tem ponto decimal. True, com a primeira letra maiúscula, é um valor lógico."},
+ {title:"Agora são cinco",story:"Comece com três lápis a R$ 2,50 cada. O cliente mudou a quantidade. Observe a ordem das linhas.",code:'quantidade = 3\npreco = 2.5\ntotal = quantidade * preco\nquantidade = 5\nprint(total)',question:"O que aparece no último print?",options:["7.5","12.5","5"],correct:0,result:"7.5",hint:"Localize a última linha que começa com total =. Que valor quantidade tinha naquele instante?",why:"O cálculo usou três lápis. A linha seguinte só atribuiu 5 a quantidade. O valor de total continua 7.5."},
+ {title:"Recalcule o pedido",story:"Vamos executar a multiplicação outra vez, agora depois da mudança de quantidade.",code:'quantidade = 3\npreco = 2.5\ntotal = quantidade * preco\nquantidade = 5\ntotal = quantidade * preco\nprint(total)',question:"Qual valor ficou em total?",options:["7.5","12.5","20.0"],correct:1,result:"12.5",hint:"Na segunda multiplicação, quantos lápis há no pedido?",why:"A segunda atribuição lê a quantidade atual e multiplica 5 por 2.5. O novo total é 12.5."},
+ {title:"Pedido vazio, loja aberta",story:"O cliente retirou os lápis do pedido. A loja ainda oferece o produto. Acompanhe cada nome separadamente.",code:'preco = 2.5\ndisponivel = True\nquantidade = 0\ntotal = quantidade * preco\nprint(total)\nprint(disponivel)',question:"O que será exibido?",options:["0.0 e False","2.5 e True","0.0 e True"],correct:2,result:"0.0\nTrue",hint:"Há uma segunda atribuição a disponivel? O total é a quantidade vezes o preço.",why:"O produto de 0 por 2.5 é 0.0. A disponibilidade permanece True até que outra instrução mude esse campo."},
+ {title:"Zero e falso",story:"Mais tarde, a loja também suspendeu a venda desse produto. Agora a ficha tem 0 e False.",code:'quantidade = 0\ndisponivel = False\nprint(type(quantidade))\nprint(type(disponivel))',question:"Quais são os tipos desses dois valores?",options:["int e bool","bool e bool","int e str"],correct:0,result:"<class 'int'>\n<class 'bool'>",hint:"Compare 0 com os outros números inteiros. Observe que não há aspas ao redor de False.",why:"O zero é um inteiro. False é um valor lógico. A quantidade do pedido e a decisão da loja são informações independentes."},
+ {title:"O que as aspas mudam?",story:"A mesma tecla pode multiplicar números ou repetir um texto. Procure o par de aspas.",code:'print(4 * 3)\nprint("4" * 3)',question:"Quais são as duas saídas?",options:["12 e 12","12 e 444","444 e 12"],correct:1,result:"12\n444",hint:"O primeiro 4 é inteiro. O segundo é um texto de um caractere. Imagine três cópias desse caractere.",why:"Na primeira linha, a multiplicação dá 12. Na segunda, repetir o texto 4 três vezes produz o texto 444."},
+ {title:"A troca dos cadernos",story:"Cada caderno custa R$ 1,50. O cliente pediu quatro e depois mudou para dois. Anote a quantidade usada em cada cálculo.",code:'quantidade = 4\npreco = 1.5\ntotal = quantidade * preco\nprint(total)\nquantidade = 2\nprint(total)\ntotal = quantidade * preco\nprint(total)',question:"Qual sequência aparece na tela?",options:["6.0, 3.0, 3.0","6.0, 6.0, 6.0","6.0, 6.0, 3.0"],correct:2,result:"6.0\n6.0\n3.0",hint:"Marque as duas linhas que começam com total =. Quantos prints aparecem entre elas?",why:"Os dois primeiros prints ainda leem o total de quatro unidades. Só depois da nova multiplicação aparece 3.0. Na ficha abaixo, tente zerar o pedido antes de recalcular."}
+];
+let current=0, chosen=Array(items.length).fill(null);
+function el(type,txt){const n=document.createElement(type);n.textContent=txt;return n}
+function codeToHTML(code){
+  const sample=$("sample");sample.replaceChildren();
+  for(const token of code.split(/("[^"]*"|\b(?:print|type|True|False|\d+(?:\.\d+)?)\b)/g)){
+    if(!token)continue;
+    const s=el("span",token);s.className=/^["0-9]/.test(token)?"literal":/^(print|type)$/.test(token)?"func":/^(True|False)$/.test(token)?"bool":"";
+    sample.append(s);
+  }
+}
+function stats(){
+  const score=items.filter((x,i)=>chosen[i]===x.correct).length;
+  $("progress").textContent=score===items.length?"Você acertou as oito previsões!":score+" de "+items.length+" resolvidas";
+  items.forEach((x,i)=>{
+    const b=$("steps").children[i],ok=chosen[i]===x.correct;
+    b.classList.toggle("done",ok);
+    b.setAttribute("aria-label","Questão "+(i+1)+", "+x.title+(ok?", resolvida":""));
+    if(i===current)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  });
+}
+function check(){
+  const x=items[current],i=chosen[current],ok=i===x.correct;
+  [...$("answers").children].forEach((b,k)=>{
+    b.setAttribute("aria-pressed",String(k===i));
+    b.className=k===i?(ok?"ok":"miss"):"";
+  });
+  $("answer").hidden=!ok;
+  $("result").textContent=ok?x.result:"";
+  const msg=$("feedback");msg.replaceChildren();msg.className="";
+  if(i===null)msg.textContent="Escolha uma resposta para conferir sua previsão.";
+  else {
+    msg.className=ok?"ok":"miss";
+    msg.append(el("strong",ok?"Você acertou!":"Tente outra vez."),document.createTextNode(ok?x.why:x.hint));
+  }
+  stats();
+}
+function go(n,move=true){
+  current=n;
+  const x=items[n];
+  $("topic").textContent=x.title;
+  $("story").textContent=x.story;
+  $("question").textContent=x.question;
+  $("number").textContent=String(n+1).padStart(2,"0")+" / 08";
+  codeToHTML(x.code);
+  $("answers").replaceChildren();
+  x.options.forEach((opt,i)=>{
+    const b=el("button","");b.type="button";
+    b.append(el("span","ABC"[i]),el("code",opt));
+    b.addEventListener("click",()=>{chosen[current]=i;check()});
+    $("answers").append(b);
+  });
+  $("previous").disabled=n===0;
+  $("next").hidden=n===items.length-1;
+  $("finish").hidden=n!==items.length-1;
+  check();
+  if(move){$("topic").focus({preventScroll:true});$("board").scrollIntoView({block:"nearest"})}
+}
+items.forEach((x,i)=>{const b=el("button",String(i+1));b.type="button";b.addEventListener("click",()=>go(i));$("steps").append(b)});
+$("previous").onclick=()=>go(Math.max(0,current-1));
+$("next").onclick=()=>go(Math.min(items.length-1,current+1));
+$("finish").onclick=()=>{$("lab").open=true;$("lab").querySelector("summary").focus();$("lab").scrollIntoView({block:"start"})};
+let qty=3,saved=7.5;
+function show(last){
+  const pending=saved!==qty*2.5;
+  $("qty").value=String(qty);$("minus").disabled=qty===0;$("plus").disabled=qty===10;
+  $("now").value=(qty*2.5).toFixed(1);$("saved").value=saved.toFixed(1);
+  $("flag").value=$("available").checked?"True":"False";
+  $("labcode").textContent=last;
+  $("live").textContent=pending?"O valor guardado ainda é o da última conta. Use Recalcular o total para atualizar.":"O valor guardado coincide com a conta de agora.";
+  $("live").className=pending?"":"okay";
+}
+function restore(){qty=3;saved=7.5;$("available").checked=true;show("quantidade = 3\npreco = 2.5\ndisponivel = True\ntotal = quantidade * preco")}
+$("minus").onclick=()=>{qty--;show("quantidade = "+qty)};
+$("plus").onclick=()=>{qty++;show("quantidade = "+qty)};
+$("available").onchange=()=>show("disponivel = "+($("available").checked?"True":"False"));
+$("calculate").onclick=()=>{saved=qty*2.5;show("total = quantidade * preco\nprint(total)")};
+$("clear").onclick=restore;
+$("reset").onclick=()=>{chosen.fill(null);restore();$("lab").open=false;go(0);window.scrollTo(0,0)};
+restore();go(0,false);
+</script>
+</body>
+</html>
